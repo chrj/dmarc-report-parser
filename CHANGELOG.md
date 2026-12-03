@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.5](https://github.com/chrj/dmarc-report-parser/compare/v0.2.4...v0.2.5) - 2026-12-03
+
+### Other
+
+- build the aarch64-apple-darwin release on macos-15 ([#65](https://github.com/chrj/dmarc-report-parser/pull/65))
+
 ## [0.2.4](https://github.com/chrj/dmarc-report-parser/compare/v0.2.3...v0.2.4) - 2026-11-27
 
 ### Other
