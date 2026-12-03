@@ -57,3 +57,25 @@ pub(crate) fn dkim_pass(r: DkimResult) -> bool {
 pub(crate) fn spf_pass(result: SpfResult) -> bool {
     result == SpfResult::Pass
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn format_timestamp_formats_as_utc() {
+        let cases = [
+            ("epoch", 0, "1970-01-01 00:00:00 UTC"),
+            ("sample report begin", 1377993600, "2013-09-01 00:00:00 UTC"),
+            ("leap day 2000", 951782400, "2000-02-29 00:00:00 UTC"),
+            ("leap day 2024", 1709164800, "2024-02-29 00:00:00 UTC"),
+            ("last second of 1999", 946684799, "1999-12-31 23:59:59 UTC"),
+            ("before the epoch", -1, "1969-12-31 23:59:59 UTC"),
+            ("out of range", i64::MAX, "9223372036854775807"),
+        ];
+
+        for (name, ts, want) in cases {
+            assert_eq!(format_timestamp(ts), want, "case: {name}");
+        }
+    }
+}
