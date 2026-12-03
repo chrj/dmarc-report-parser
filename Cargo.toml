@@ -15,7 +15,7 @@ thiserror = "2"
 clap = { version = "4.5", features = ["derive"], optional = true }
 colored = { version = "3", optional = true }
 zip = { version = "9", optional = true, default-features = false, features = ["deflate"] }
-chrono = { version = "0.4", optional = true, default-features = false, features = ["std"] }
+jiff = { version = "1.1", optional = true, default-features = false, features = ["std"] }
 flate2 = { version = "1", optional = true }
 
 [[bin]]
@@ -24,7 +24,7 @@ path = "src/main.rs"
 required-features = ["cli"]
 
 [features]
-cli = ["dep:clap", "dep:colored", "dep:zip", "dep:chrono", "dep:flate2"]
+cli = ["dep:clap", "dep:colored", "dep:zip", "dep:jiff", "dep:flate2"]
 
 [dev-dependencies]
 assert_cmd = "2.0"
