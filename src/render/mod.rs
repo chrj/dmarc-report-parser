@@ -9,7 +9,6 @@ pub use markdown_fmt::render_aggregate as markdown_aggregate;
 pub use terminal_fmt::render as terminal;
 pub use terminal_fmt::render_aggregate as terminal_aggregate;
 
-use chrono::DateTime;
 use dmarc_report_parser::{Aggregate, AlignmentMode, DkimResult, DmarcResult, SpfResult};
 
 /// Single-pass summary metrics for an aggregate: (record_count, total_messages,
@@ -30,9 +29,9 @@ pub(crate) fn aggregate_summary(agg: &Aggregate) -> (usize, u64, u64) {
 
 /// Format a unix timestamp as a human-readable UTC datetime string.
 pub(crate) fn format_timestamp(ts: i64) -> String {
-    DateTime::from_timestamp(ts, 0)
-        .map(|dt| dt.format("%Y-%m-%d %H:%M:%S UTC").to_string())
-        .unwrap_or_else(|| ts.to_string())
+    jiff::Timestamp::from_second(ts)
+        .map(|t| t.strftime("%Y-%m-%d %H:%M:%S UTC").to_string())
+        .unwrap_or_else(|_| ts.to_string())
 }
 
 /// Human label for alignment mode.
