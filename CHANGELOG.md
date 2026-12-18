@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.2.7](https://github.com/chrj/dmarc-report-parser/compare/v0.2.6...v0.2.7) - 2026-12-18
 
+### Security
+
+- *(deps)* [69] update serde_json to 1.0.157 for [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649), [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650) and [RUSTSEC-2026-0659](https://rustsec.org/advisories/RUSTSEC-2026-0659) ([#73](https://github.com/chrj/dmarc-report-parser/pull/73))
+
 ### Other
 
 - update Cargo.lock dependencies
