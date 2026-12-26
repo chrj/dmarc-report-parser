@@ -117,7 +117,7 @@ Both [`parse`] and [`parse_bytes`] return `Result<Report, Error>`. The [`Error`]
 type has two variants:
 
 - **`Error::Parse`** — the XML is malformed or does not match the DMARC report
-  schema.
+  schema. It contains a [`ParseError`], which gives the reason as text.
 - **`Error::Utf8`** — the input bytes are not valid UTF-8 (only from
   `parse_bytes` / `TryFrom<&[u8]>`).
 

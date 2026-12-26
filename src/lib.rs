@@ -11,7 +11,7 @@
 #![warn(missing_docs)]
 
 mod error;
-pub use error::Error;
+pub use error::{Error, ParseError};
 
 use serde::Deserialize;
 
@@ -69,7 +69,7 @@ where
 /// Returns [`Error::Parse`] if the XML is invalid or does not conform to the
 /// DMARC aggregate report schema (RFC 7489 Appendix C).
 pub fn parse(xml: &str) -> Result<Report, Error> {
-    quick_xml::de::from_str(xml).map_err(Error::from)
+    quick_xml::de::from_str(xml).map_err(|err| Error::Parse(ParseError(err)))
 }
 
 /// Parse a DMARC aggregate report from a byte slice.
@@ -1259,7 +1259,20 @@ mod tests {
     #[test]
     fn error_on_invalid_xml() {
         let result = parse("<not-valid-dmarc/>");
-        assert!(result.is_err());
+        assert!(matches!(result, Err(Error::Parse(_))));
+    }
+
+    #[test]
+    fn parse_error_gives_the_reason() {
+        let err = parse("<not-valid-dmarc/>").unwrap_err();
+        assert_eq!(
+            err.to_string(),
+            "failed to parse DMARC report XML: missing field `report_metadata`"
+        );
+
+        let source = std::error::Error::source(&err).expect("the error has a source");
+        assert!(source.is::<ParseError>());
+        assert_eq!(source.to_string(), "missing field `report_metadata`");
     }
 
     #[test]
