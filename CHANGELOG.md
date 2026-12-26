@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0](https://github.com/chrj/dmarc-report-parser/compare/v0.3.0...v0.4.0) - 2026-12-26
+
+### Changed
+
+- [**breaking**] remove the quick-xml type from `Error::Parse` ([#79](https://github.com/chrj/dmarc-report-parser/pull/79)). `Error::Parse` contains the new type `ParseError`, and `Error` does not implement `From<quick_xml::DeError>`. If your code uses `quick_xml::DeError` from `Error::Parse`, use `ParseError` and its text.
+
 ## [0.3.0](https://github.com/chrj/dmarc-report-parser/compare/v0.2.7...v0.3.0) - 2026-12-26
 
 ### Changed
