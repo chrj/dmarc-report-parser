@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1](https://github.com/chrj/dmarc-report-parser/compare/v0.4.0...v0.4.1) - 2026-12-31
+
+### Other
+
+- pin GitHub Actions to commit SHAs ([#83](https://github.com/chrj/dmarc-report-parser/pull/83))
+
 ## [0.4.0](https://github.com/chrj/dmarc-report-parser/compare/v0.3.0...v0.4.0) - 2026-12-26
 
 ### Changed
